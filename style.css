@@ -1,0 +1,396 @@
+/* Basic page settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #203047;
+    line-height: 1.6;
+}
+
+/* Navigation bar */
+.navbar {
+    min-height: 70px;
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    color: #203047;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #16a89a;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a {
+    color: #203047;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #16a89a;
+}
+
+.menu-button {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* Hero section */
+.hero {
+    min-height: 520px;
+    padding: 80px 8%;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+        linear-gradient(90deg, rgba(10, 28, 48, 0.82), rgba(10, 28, 48, 0.18)),
+        url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+
+.hero-content {
+    max-width: 600px;
+    animation: appear 1s ease;
+}
+
+.eyebrow {
+    color: #16a89a;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero .eyebrow {
+    color: #8de5d8;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+.hero-content > p:not(.eyebrow) {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.main-button, .package-button {
+    display: inline-block;
+    background: #16a89a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 13px 22px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.main-button:hover, .package-button:hover {
+    background: #108477;
+    transform: translateY(-3px);
+}
+
+/* Common section styles */
+.section {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2, .testimonial-section h2 {
+    font-size: 32px;
+    margin: 8px 0;
+}
+
+.section-heading > p:last-child {
+    color: #697789;
+}
+
+/* Destination cards */
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.destination-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(20, 40, 60, 0.10);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(20, 40, 60, 0.16);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.destination-card:hover img {
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card-content h3 {
+    margin-bottom: 6px;
+}
+
+.card-content p {
+    color: #697789;
+    font-size: 14px;
+}
+
+/* Holiday packages */
+.light-section {
+    background: #f3f8fa;
+}
+
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+.package-card {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 5px 20px rgba(20, 40, 60, 0.08);
+}
+
+.package-card.featured {
+    border: 2px solid #16a89a;
+}
+
+.popular-label {
+    display: inline-block;
+    color: #108477;
+    background: #dff7f2;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #108477;
+    font-size: 27px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.price small {
+    color: #697789;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+.package-card ul {
+    margin: 18px 0 24px 18px;
+    color: #586779;
+}
+
+.note {
+    text-align: center;
+    color: #697789;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* Experiences */
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: center;
+}
+
+.experience-item {
+    padding: 25px;
+    border: 1px solid #e2e9ed;
+    border-radius: 10px;
+}
+
+.experience-item span {
+    font-size: 40px;
+}
+
+.experience-item h3 {
+    margin: 10px 0 5px;
+}
+
+.experience-item p {
+    color: #697789;
+}
+
+/* Testimonial */
+.testimonial-section {
+    padding: 65px 8%;
+    text-align: center;
+    background: #203047;
+    color: white;
+}
+
+.testimonial-section blockquote {
+    max-width: 650px;
+    margin: 20px auto 10px;
+    font-size: 21px;
+    font-style: italic;
+}
+
+.traveller-name {
+    color: #8de5d8;
+}
+
+/* Contact form */
+.contact-section {
+    background: #f9fbfc;
+}
+
+.contact-form {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-form label {
+    font-weight: bold;
+}
+
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5dc;
+    border-radius: 6px;
+    font: inherit;
+    margin-bottom: 8px;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+    outline: 2px solid #16a89a;
+    border-color: transparent;
+}
+
+.contact-form button {
+    align-self: flex-start;
+}
+
+.form-message {
+    color: #108477;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    padding: 22px;
+    text-align: center;
+    color: white;
+    background: #172638;
+}
+
+/* CSS keyframe animation */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive design for tablets and phones */
+@media (max-width: 800px) {
+    .destination-grid, .package-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .navbar nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 15px;
+    }
+
+    .navbar nav.show {
+        display: flex;
+    }
+}
+
+@media (max-width: 550px) {
+    .destination-grid, .package-grid, .experience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 460px;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .section-heading h2, .testimonial-section h2 {
+        font-size: 27px;
+    }
+}
